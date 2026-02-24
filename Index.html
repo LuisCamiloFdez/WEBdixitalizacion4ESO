@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRISPR: La Revolución Genética</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fontsource.org/roboto/400.css" rel="stylesheet">
+    <link href="https://fontsource.org/roboto/700.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        .dna-helix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 0 Q75 25 50 50 T50 100" stroke="white" fill="none" stroke-width="2"/></svg>');
+            background-size: 200px 200px;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.3);
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #06b6d4;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #22d3ee, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <div class="dna-helix"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-800 bg-slate-900/90 backdrop-blur-md">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-bold whitespace-nowrap text-white">CRISPR<span class="text-cyan-400">Tech</span></span>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <button type="button" class="text-white bg-cyan-600 hover:bg-cyan-700 focus:ring-4 focus:outline-none focus:ring-cyan-800 font-medium rounded-lg text-sm px-4 py-2 text-center transition-all">Explorar</button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-700 rounded-lg bg-gray-800 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="#descubrimiento" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-cyan-400 md:p-0 nav-link">Descubrimiento</a></li>
+                    <li><a href="#cas" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-cyan-400 md:p-0 nav-link">Proteína CAS</a></li>
+                    <li><a href="#tecnica" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-cyan-400 md:p-0 nav-link">Edición</a></li>
+                    <li><a href="#posibilidades" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-cyan-400 md:p-0 nav-link">Futuro</a></li>
+                    <li><a href="#datos" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-cyan-400 md:p-0 nav-link">Almacenamiento</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://image.pollinations.ai/prompt/futuristic%20laboratory%20with%20glowing%20DNA%20strands%20floating%20in%20the%20air%2C%20dark%20blue%20and%20cyan%20lighting%2C%20hyperrealistic%2C%208k?width=1920&height=1080&nologo=true" alt="Background" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="mb-4 text-5xl font-extrabold tracking-tight leading-none md:text-7xl lg:text-8xl text-white">
+                CRISPR <span class="gradient-text">Cas9</span>
+            </h1>
+            <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 xl:px-48">
+                La herramienta de edición genética más precisa jamás creada. Descubre cómo estamos reescribiendo el código de la vida.
+            </p>
+            <div class="flex flex-col mb-8 lg:mb-16 space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4">
+                <a href="#descubrimiento" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-cyan-600 hover:bg-cyan-700 focus:ring-4 focus:ring-cyan-900 transition-all">
+                    Comenzar viaje
+                    <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Descubrimiento -->
+    <section id="descubrimiento" class="py-24 bg-slate-900 relative">
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
+            <div class="mx-auto max-w-screen-sm text-center mb-8 lg:mb-16">
+                <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-white">El Sistema Inmune Bacteriano</h2>
+                <p class="font-light text-gray-400 lg:mb-16 sm:text-xl">El origen de CRISPR se encuentra en una batalla milenaria entre bacterias y virus.</p>
+            </div>
+            <div class="grid gap-8 mb-6 lg:mb-16 md:grid-cols-2">
+                <div class="glass-card rounded-lg p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="mb-4 text-2xl font-bold text-cyan-400">La Amenaza Viral</h3>
+                        <p class="text-gray-300 mb-4">
+                            Los bacteriófagos son virus que infectan bacterias. Durante millones de años, las bacterias han desarrollado mecanismos de defensa para sobrevivir a estos ataques letales.
+                        </p>
+                        <p class="text-gray-300">
+                            Cuando una bacteria sobrevive a un ataque viral, guarda un fragmento del ADN del virus en su propio genoma, en una región especial llamada <strong>CRISPR</strong> (Repeticiones Palindrómicas Cortas Agrupadas y Regularmente Interespaciadas).
+                        </p>
+                    </div>
+                </div>
+                <div class="relative h-full min-h-[400px] rounded-lg overflow-hidden shadow-2xl border border-gray-700">
+                    <img src="https://image.pollinations.ai/prompt/microscopic%20view%20of%20a%20bacterium%20defending%20itself%20against%20a%20bacteriophage%20virus%2C%20biological%20warfare%2C%20scientific%20illustration%2C%20dark%20background%2C%20glowing%20blue%20and%20green%20elements%2C%20high%20detail%2C%208k?width=800&height=800&nologo=true" alt="Bacteria vs Virus" class="absolute inset-0 w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                        <p class="text-sm text-gray-300">Ilustración conceptual de la defensa bacteriana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Funcionamiento CAS -->
+    <section id="cas" class="py-24 bg-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+        
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative h-[500px] rounded-xl overflow-hidden shadow-2xl border border-gray-600 order-2 md:order-1">
+                    <img src="https://image.pollinations.ai/prompt/3D%20molecular%20structure%20of%20Cas9%20protein%20cutting%20a%20DNA%20strand%2C%20scientific%20visualization%2C%20ribbon%20diagram%20style%2C%20glowing%20active%20sites%2C%20dark%20background%2C%20cyan%20and%20magenta%20colors?width=800&height=800&nologo=true" alt="Estructura Cas9" class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-white">La Tijera Molecular: <span class="text-cyan-400">Proteína Cas9</span></h2>
+                    <p class="mb-6 text-lg font-normal text-gray-300">
+                        La proteína Cas9 es la herramienta ejecutora del sistema. Actúa como unas tijeras moleculares capaces de cortar el ADN en lugares específicos.
+                    </p>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-cyan-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span><strong>Guía de ARN:</strong> Cas9 no actúa sola. Necesita una molécula de ARN guía (gRNA) que le indica exactamente dónde debe cortar en la cadena de ADN.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-cyan-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span><strong>Reconocimiento:</strong> El ARN guía se une a la secuencia complementaria en el ADN del invasor (o del gen que queremos editar).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-cyan-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span><strong>Corte:</strong> Una vez localizada la secuencia, Cas9 corta ambas hebras del ADN, desactivando el virus o creando una ruptura para la edición.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Técnica de Edición -->
+    <section id="tecnica" class="py-24 bg-slate-900">
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
+            <div class="mx-auto max-w-screen-md text-center mb-12">
+                <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-white">La Técnica de Edición Genética</h2>
+                <p class="text-gray-400 text-lg">Cómo reescribimos el código de la vida paso a paso.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="glass-card p-6 rounded-xl text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+                    <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 border border-cyan-500/30 group-hover:border-cyan-500 transition-colors">
+                        <span class="text-2xl font-bold text-cyan-400">1</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-white">Diseño de la Guía</h3>
+                    <p class="text-gray-400 text-sm">Los científicos diseñan una secuencia de ARN sintético que coincide exactamente con la parte del genoma que quieren modificar.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card p-6 rounded-xl text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+                    <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 border border-cyan-500/30 group-hover:border-cyan-500 transition-colors">
+                        <span class="text-2xl font-bold text-cyan-400">2</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-white">Corte del ADN</h3>
+                    <p class="text-gray-400 text-sm">Se introduce el complejo Cas9 + ARN guía en la célula. Busca el objetivo y realiza un corte de doble cadena en el ADN.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card p-6 rounded-xl text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+                    <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 border border-cyan-500/30 group-hover:border-cyan-500 transition-colors">
+                        <span class="text-2xl font-bold text-cyan-400">3</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-white">Reparación y Edición</h3>
+                    <p class="text-gray-400 text-sm">La célula intenta reparar el corte. Si proporcionamos una plantilla de ADN correcta, la célula la usará, insertando el cambio deseado.</p>
+                </div>
+            </div>
+
+            <div class="mt-16 rounded-xl overflow-hidden shadow-2xl border border-gray-700">
+                <img src="https://image.pollinations.ai/prompt/conceptual%20illustration%20of%20gene%20editing%2C%20DNA%20double%20helix%20being%20snipped%20and%20repaired%20by%20glowing%20molecular%20scissors%2C%20futuristic%20medical%20technology%20style%2C%20clean%20lines%2C%20dark%20background?width=1200&height=600&nologo=true" alt="Proceso de Edición" class="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Posibilidades -->
+    <section id="posibilidades" class="py-24 bg-slate-800">
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
+            <h2 class="mb-8 text-4xl tracking-tight font-extrabold text-center text-white">Posibilidades y Aplicaciones</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 rounded-lg hover:bg-slate-700/50 transition-colors cursor-pointer">
+                    <div class="w-12 h-12 bg-red-900/50 rounded-lg flex items-center justify-center mb-4 text-red-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Medicina de Precisión</h3>
+                    <p class="text-gray-400 text-sm">Curar enfermedades genéticas como la anemia de células falciformes, la distrofia muscular o ciertos tipos de ceguera heredada.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-6 rounded-lg hover:bg-slate-700/50 transition-colors cursor-pointer">
+                    <div class="w-12 h-12 bg-green-900/50 rounded-lg flex items-center justify-center mb-4 text-green-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Agricultura Sostenible</h3>
+                    <p class="text-gray-400 text-sm">Crear cultivos resistentes a plagas, sequías o enfermedades, reduciendo el uso de pesticidas y mejorando la seguridad alimentaria.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 rounded-lg hover:bg-slate-700/50 transition-colors cursor-pointer">
+                    <div class="w-12 h-12 bg-purple-900/50 rounded-lg flex items-center justify-center mb-4 text-purple-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Biotecnología Industrial</h3>
+                    <p class="text-gray-400 text-sm">Diseñar bacterias y levaduras que produzcan biocombustibles, plásticos biodegradables o medicamentos complejos de forma eficiente.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-center">
+                <img src="https://image.pollinations.ai/prompt/futuristic%20collage%20representing%20CRISPR%20applications%3A%20a%20healthy%20human%20cell%2C%20a%20glowing%20golden%20wheat%20stalk%2C%20and%20a%20DNA%20strand%2C%20symbolizing%20medicine%20and%20agriculture%2C%20cinematic%20lighting%2C%20dark%20background?width=1000&height=400&nologo=true" alt="Aplicaciones CRISPR" class="rounded-lg shadow-lg border border-gray-700 max-w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Almacenamiento de Datos -->
+    <section id="datos" class="py-24 bg-slate-900 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-white">Almacenamiento de Datos en <span class="text-cyan-400">ADN Bacteriano</span></h2>
+                    <p class="mb-6 text-lg font-normal text-gray-300">
+                        Más allá de la edición, CRISPR ofrece una forma revolucionaria de guardar información digital.
+                    </p>
+                    <div class="space-y-4">
+                        <p class="text-gray-400">
+                            Los científicos han logrado convertir información digital (código binario 0 y 1) en secuencias de nucleótidos (A, C, G, T).
+                        </p>
+                        <p class="text-gray-400">
+                            Al introducir esta secuencia sintética en el genoma de una bacteria viva, la información se replica cada vez que la bacteria se divide. Esto permite crear "discos duros biológicos" con una densidad de almacenamiento millones de veces superior a la tecnología actual y una durabilidad de miles de años.
+                        </p>
+                        <div class="mt-6 p-4 bg-slate-800 rounded-lg border border-cyan-900/50">
+                            <code class="text-cyan-300 font-mono text-sm">
+                                > Input: "HOLA MUNDO"<br>
+                                > Conversion: 01001000 01001111...<br>
+                                > DNA Sequence: ATCG...<br>
+                                > Host: E. Coli<br>
+                                > Status: Stored Successfully.
+                            </code>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-[400px] rounded-xl overflow-hidden shadow-2xl border border-gray-700 group">
+                    <img src="https://image.pollinations.ai/prompt/digital%20binary%20code%20(0s%20and%201s)%20transforming%20into%20a%20glowing%20biological%20DNA%20double%20helix%2C%20representing%20data%20storage%20in%20bacteria%2C%20cyber-biological%20concept%2C%20neon%20green%20and%20blue%2C%20dark%20background?width=800&height=800&nologo=true" alt="Data Storage DNA" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-gray-800">
+        <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+            <div class="md:flex md:justify-between">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="flex items-center">
+                        <span class="self-center text-2xl font-semibold whitespace-nowrap text-white">CRISPR<span class="text-cyan-400">Tech</span></span>
+                    </a>
+                    <p class="mt-2 text-sm text-gray-500 max-w-xs">Educación y divulgación sobre la revolución de la edición genética.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-white uppercase">Recursos</h2>
+                        <ul class="text-gray-400 font-medium">
+                            <li class="mb-4"><a href="#" class="hover:underline hover:text-cyan-400">Artículos Científicos</a></li>
+                            <li><a href="#" class="hover:underline hover:text-cyan-400">Ética en Genética</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-white uppercase">Legal</h2>
+                        <ul class="text-gray-400 font-medium">
+                            <li class="mb-4"><a href="#" class="hover:underline hover:text-cyan-400">Privacidad</a></li>
+                            <li><a href="#" class="hover:underline hover:text-cyan-400">Términos</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-6 border-gray-800 sm:mx-auto lg:my-8" />
+            <div class="sm:flex sm:items-center sm:justify-between">
+                <span class="text-sm text-gray-500 sm:text-center">© 2023 <a href="#" class="hover:underline">CRISPR Tech™</a>. Todos los derechos reservados.
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle smooth scrolling offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                const headerOffset = 80;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
